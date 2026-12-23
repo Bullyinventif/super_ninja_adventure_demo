@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
+    <title>Super Ninja Adventure - Démo</title>
     <meta charset="UTF-8"/>
 <script id="secours">
 (function () {
@@ -24,6 +25,8 @@
 </script>
 
     <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icone-192.png">
+    <link rel="apple-touch-icon" href="icone-192.png">
 
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -46,6 +49,62 @@
 
         
 	</style>
+    <script id="appli">
+(function () {
+  var sw = navigator.serviceWorker, invite = null, clic = false, reste = -1, total = 0, installee = false, reg = null, lieu = "", maj = false, fini = false;
+  // Ouverte depuis l'icône de l'écran d'accueil ? (à regarder au départ : le bouton « Grand écran » donnerait la même réponse)
+  var ouverte = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
+  var android = /SuperNinjaAppli/.test(navigator.userAgent), web = !!sw && window.isSecureContext && window.top === window && !android;
+  function demander(m) { return new Promise(function (ok, non) { var c = new MessageChannel(); c.port1.onmessage = function (e) { ok(e.data); }; setTimeout(non, 90000); reg.active.postMessage(m, [c.port2]); }); }
+  // Partie durable : le navigateur ne l'efface plus pour gagner de la place.
+  function durable() { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {} }
+  // Tout le jeu sur l'appareil, fichier par fichier ; ce qui est déjà là n'est pas repris.
+  function tout() {
+    if (!web || reste >= 0 || fini) return;
+    reste = 0;
+    sw.ready.then(function (r) { reg = r; return demander({ t: "liste" }); }).then(function (l) {
+      total = l.total; reste = l.manque.reduce(function (a, f) { return a + f[1]; }, 0);
+      var i = 0, rate = 0;
+      function suite() {
+        if (i >= l.manque.length) return Promise.resolve();
+        var f = l.manque[i++];
+        return demander({ t: "un", n: f[0] }).catch(function () { return false; }).then(function (ok) { if (ok) reste -= f[1]; else rate++; return suite(); });
+      }
+      return Promise.all([suite(), suite()]).then(function () { fini = !rate; reste = -1; });
+    }).catch(function () { reste = -1; });
+  }
+  function mettreAJour() { if (reg && reg.waiting && (!lieu || lieu === "Titre")) { maj = true; reg.waiting.postMessage({ t: "maj" }); } }
+  window.snaAppli = {
+    possible: function () { return web && !ouverte; },
+    textes: function () {
+      if (reste > 0) return [installee ? "Appli installée !" : "Installer l'appli", "Téléchargement du jeu : " + Math.floor(100 * (1 - reste / total)) + " %"];
+      if (installee) return ["Appli installée !", "Ouvre-la depuis ton écran d'accueil"];
+      if (clic && !invite) return ["Installer l'appli", /iPhone|iPad|iPod/.test(navigator.userAgent) ? "Touche Partager, puis « Sur l'écran d'accueil »" : "Menu du navigateur (⋮), puis « Installer » ou « Ajouter à l'écran d'accueil »"];
+      return ["Installer l'appli", "Plein écran, sans Internet, et ta partie reste gardée"];
+    },
+    installer: function () {
+      clic = true; durable(); tout();
+      if (!invite) return;
+      var i = invite;
+      i.prompt(); i.userChoice.then(function (r) { if (r.outcome === "accepted") { installee = true; invite = null; } }).catch(function () {});
+    },
+    // Le jeu dit où l'on est : une nouvelle version ne s'installe que sur l'écran titre, jamais en pleine partie.
+    scene: function (nom) { lieu = nom; mettreAJour(); },
+    etat: function () { return { web: web, ouverte: ouverte, invite: !!invite, reste: reste, total: total, fini: fini, installee: installee }; },
+  };
+  if (!web) return;
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; });
+  addEventListener("appinstalled", function () { installee = true; invite = null; durable(); tout(); });
+  sw.addEventListener("controllerchange", function () { if (maj) location.reload(); });
+  addEventListener("load", function () {
+    sw.register("sw.js", { updateViaCache: "none" }).then(function (r) {
+      reg = r; mettreAJour();
+      r.addEventListener("updatefound", function () { var n = r.installing; if (n) n.addEventListener("statechange", function () { if (n.state === "installed" && sw.controller) mettreAJour(); }); });
+      if (ouverte) { durable(); setTimeout(tout, 15000); }
+    }).catch(function () {});
+  });
+})();
+</script>
     <script id="ecran">
 (function () {
   var v = window.visualViewport, d = document.documentElement, vu = "", couche = false, l = 1, h = 1, gx = 0, gy = 0;
@@ -203,6 +262,9 @@
 	<script src="gdjs-evtsext-particleemitter3d-definehelperclasses-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext-particleemitter3d-onscenepreevents-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext-particleemitter3d-particleemitter3d.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext-sauvegarde-continuer-func.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext-sauvegarde-onscenepostevents-func.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext-sauvegarde-onscenepreevents-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext-spritemultitouchjoystick-acceleratedspeed-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext-spritemultitouchjoystick-angleto4way-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext-spritemultitouchjoystick-angleto8way-func.js" crossorigin="anonymous"></script>
@@ -275,6 +337,7 @@
 	<script src="code6.js" crossorigin="anonymous"></script>
 	<script src="code7.js" crossorigin="anonymous"></script>
 	<script src="code8.js" crossorigin="anonymous"></script>
+	<script src="code9.js" crossorigin="anonymous"></script>
 	<script src="data.js" crossorigin="anonymous"></script>
 
 

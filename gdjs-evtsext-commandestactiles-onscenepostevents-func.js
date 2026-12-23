@@ -9,7 +9,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePostEvents = {};
 gdjs.evtsExt__CommandesTactiles__onScenePostEvents.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePostEvents.userFunc0x1643a98 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__CommandesTactiles__onScenePostEvents.userFunc0x1b3c1e8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
   if (gdjs.tactile) gdjs.tactile.apres(runtimeScene);
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePostEvents.eventsList0 = function(runtim
 {
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePostEvents.userFunc0x1643a98(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__CommandesTactiles__onScenePostEvents.userFunc0x1b3c1e8(runtimeScene, eventsFunctionContext);
 
 }
 

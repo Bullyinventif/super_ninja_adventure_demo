@@ -9,7 +9,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents = {};
 gdjs.evtsExt__CommandesTactiles__onScenePreEvents.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x17bf570 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
   if (!gdjs.tactile) gdjs.tactile = (() => {
     const CLE = "super_ninja_reglages";
@@ -66,6 +66,8 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318 = function G
       if (panneau) return;
       if (document.pointerLockElement) { T.volontaire = true; document.exitPointerLock(); }
       panneau = { sel: 0, t: 0, titre: etat === "titre", zones: [] };
+      // La pause garde la partie tout de suite.
+      const P = gdjs.sauvegarde; if (P && !panneau.titre) panneau.garde = P.garder();
       son("Son objet pris.wav", 50, 1.2);
     };
     const reprendre = (aLaSouris) => {
@@ -250,10 +252,17 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318 = function G
       else if (k === "moins") changerTaille(-1);
       else if (k === "plus") changerTaille(1);
       else if (k === "plein") T.basculerPlein();
+      else if (k === "accueil") { if (panneau.parti) return; panneau.parti = true; son("Son choix.wav", 60, 0.8); gdjs.sauvegarde.versTitre(scene); }
+      else if (k === "appli") { son("Son choix.wav", 60, 1.15); window.snaAppli.installer(); }
     };
-    const LIGNES = ["reprendre", "taille", "plein"];
+    // Quatrième ligne : retour à l'écran titre pendant le jeu ; sur le titre, installer l'appli (page web seulement).
+    const lignes = () => {
+      const l = ["reprendre", "taille", "plein"], a = window.snaAppli;
+      if (!panneau.titre) { if (gdjs.sauvegarde) l.push("accueil"); } else if (a && a.possible()) l.push("appli");
+      return l;
+    };
     const menu = (points, E, cran) => {
-      const zm = zoomMenu(), zone = (d) => panneau.zones.find((b) => Math.abs(d.x / zm - b.x) < b.w / 2 && Math.abs(d.y / zm - b.y) < b.h / 2);
+      const LIGNES = lignes(), nb = LIGNES.length, zm = zoomMenu(), zone = (d) => panneau.zones.find((b) => Math.abs(d.x / zm - b.x) < b.w / 2 && Math.abs(d.y / zm - b.y) < b.h / 2);
       for (const d of points) {
         const b = zone(d);
         if (d.neuf) d.zone = b ? b.k : null;
@@ -261,12 +270,14 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318 = function G
         if (d.fini && b && d.zone === b.k) agir(b.k, d.r === "souris");
       }
       const t = (...codes) => codes.some((c) => E.wasKeyJustPressed(c)), av = panneau.sel;
-      if (cran.haut || t(38, 90, 87)) panneau.sel = (panneau.sel + 2) % 3;
-      if (cran.bas || t(40, 83)) panneau.sel = (panneau.sel + 1) % 3;
+      if (cran.haut || t(38, 90, 87)) panneau.sel = (panneau.sel + nb - 1) % nb;
+      if (cran.bas || t(40, 83)) panneau.sel = (panneau.sel + 1) % nb;
       if (panneau.sel !== av && !points.length) son("Son choix.wav", 45, 1.1);
+      if (panneau.sel >= nb) panneau.sel = 0;
       const k = LIGNES[panneau.sel], sens = cran.gauche || t(37, 81) ? -1 : cran.droite || t(39, 68) ? 1 : 0;
       if (k === "taille" && (sens || cran.ok || t(ESPACE, ENTREE))) changerTaille(sens || 1);
       else if (k === "plein" && (sens || cran.ok || t(ESPACE, ENTREE))) T.basculerPlein();
+      else if ((k === "accueil" || k === "appli") && (cran.ok || t(ESPACE, ENTREE))) agir(k);
       else if ((k === "reprendre" && (cran.ok || t(ESPACE, ENTREE))) || cran.retour || cran.plus || (panneau.t > 0 && t(ECHAP))) reprendre(false);
       panneau.t++;
     };
@@ -353,7 +364,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318 = function G
       } else {
         for (const o of liste("TexteJouer")) parler(o);
         if (nom === "Titre") {
-          parler(liste("UiTexte")[0]);
+          liste("UiTexte").forEach((o) => { if (o.getLayer() === "UI") parler(o); });
           // Grand écran activé pendant la pause : l'écran titre, figé, se recentre quand même.
           const G = S.__gel;
           if (G) {
@@ -362,7 +373,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318 = function G
             if (dx) {
               for (const o of liste("Logo")) o.setX(L - o.getWidth() / 2);
               for (const o of liste("TexteJouer")) o.setX(L - 500);
-              for (const n of ["UiOcto", "UiOctoBord", "IconeEntrainement", "UiTexte"]) for (const o of liste(n)) if (o.getLayer() === "UI") o.setX(o.getX() + dx);
+              for (const n of ["UiOcto", "UiOctoBord", "IconeEntrainement", "UiTexte", "UiPanneau"]) for (const o of liste(n)) if (o.getLayer() === "UI") o.setX(o.getX() + dx * (o.__part === undefined ? 1 : o.__part));
             }
           }
         }
@@ -422,8 +433,8 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318 = function G
         boite(M("voile", "UiPanneau", 100), cx, cy, L + 60, K + 60, portrait ? "21;82;90" : "10;40;48", portrait ? 255 : 150);
         if (portrait) ecrit(M("tourne", "UiTexte", 101), "Tourne ton téléphone\npour jouer !", cx, cy, L - 40, 46, "255;255;255", "10;40;48");
         else {
-          const Z = panneau.zones = [], y1 = cy - 78, y2 = cy + 26, y3 = cy + 130, sel = [y1, y2, y3][panneau.sel], g = 1 + 0.008 * Math.sin(performance.now() / 140);
-          boite(M("fond", "UiPanneau", 101), cx, cy + 14, 660, 400, "42;138;146");
+          const Z = panneau.zones = [], y1 = cy - 78, y2 = cy + 26, y3 = cy + 130, y4 = cy + 234, quatre = lignes()[3], plus4 = quatre ? 104 : 0, sel = [y1, y2, y3, y4][panneau.sel], g = 1 + 0.008 * Math.sin(performance.now() / 140);
+          boite(M("fond", "UiPanneau", 101), cx, cy + 14 + plus4 / 2, 660, 400 + plus4, "42;138;146");
           boite(M("tete", "UiOcto", 102), cx, cy - 184, 380, 96, "234;245;243");
           ecrit(M("titre", "UiTexte", 103), panneau.titre ? "Réglages" : "Pause", cx, cy - 184, 380, 38, "29;74;84");
           boite(M("sel", "UiPanneau", 103), cx, sel, 596 * g, 96, "255;240;74");
@@ -438,7 +449,14 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318 = function G
           boite(M("l3", "UiPanneau", 104), cx, y3, 580, 80, "18;63;71"); ecrit(M("t3", "UiTexte", 105), "Grand écran", cx - 138, y3, 290, 25, "255;255;255");
           boite(M("etat", "UiPanneau", 105), cx + 157, y3, 250, 58, plein ? "76;154;63" : "139;143;156"); ecrit(M("etatT", "UiTexte", 106), !ok ? "Pas possible ici" : plein ? "Activé" : "Désactivé", cx + 157, y3, 250, 23, "255;255;255");
           Z.push({ k: "plein", x: cx, y: y3, w: 590, h: 90 });
-          if (!T.actif) ecrit(M("aide", "UiTexte", 102), su("Manette") ? "Croix : choisir et régler   ·   A : valider   ·   + : fermer" : "Flèches ou clic : choisir et régler   ·   Entrée : valider   ·   Échap : fermer", cx, cy + 240, 660, 16, "255;255;255", "10;40;48");
+          if (quatre) {
+            const P = gdjs.sauvegarde, non = P ? P.empeche() : "";
+            const [mot, sous] = quatre === "appli" ? window.snaAppli.textes() : non === "entrainement" ? ["Quitter l'entraînement", "Retour à l'écran titre"] : ["Écran titre", non === "creatif" ? "Mode créatif : partie non sauvegardée" : panneau.garde ? "Ta partie est sauvegardée" : P.erreur ? "Sauvegarde impossible sur cet appareil" : "Retour au dernier endroit sauvegardé"];
+            boite(M("l4", "UiPanneau", 104), cx, y4, 580, 80, "59;127;214");
+            ecrit(M("t4", "UiTexte", 105), mot, cx, y4 - 13, 560, 28, "255;255;255"); ecrit(M("s4", "UiTexte", 105), sous, cx, y4 + 20, 560, 18, "226;240;255");
+            Z.push({ k: quatre, x: cx, y: y4, w: 590, h: 90 });
+          }
+          if (!T.actif) ecrit(M("aide", "UiTexte", 102), su("Manette") ? "Croix : choisir et régler   ·   A : valider   ·   + : fermer" : "Flèches ou clic : choisir et régler   ·   Entrée : valider   ·   Échap : fermer", cx, cy + 240 + plus4 * 0.9, 660, 16, "255;255;255", "10;40;48");
         }
       }
       for (const k in objets) objets[k].hide(!vus.has(k));
@@ -452,7 +470,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.eventsList0 = function(runtime
 {
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x16aa318(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x17bf570(runtimeScene, eventsFunctionContext);
 
 }
 

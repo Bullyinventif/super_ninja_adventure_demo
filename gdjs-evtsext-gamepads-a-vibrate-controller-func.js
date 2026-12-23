@@ -9,7 +9,7 @@ gdjs.evtsExt__Gamepads__A_Vibrate_controller = {};
 gdjs.evtsExt__Gamepads__A_Vibrate_controller.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__Gamepads__A_Vibrate_controller.userFunc0x18ba4f0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Gamepads__A_Vibrate_controller.userFunc0x19efde8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const playerId = eventsFunctionContext.getArgument("PlayerId") - 1;
 const duration = eventsFunctionContext.getArgument("Duration") || 1;
@@ -34,7 +34,7 @@ gdjs.evtsExt__Gamepads__A_Vibrate_controller.eventsList0 = function(runtimeScene
 {
 
 
-gdjs.evtsExt__Gamepads__A_Vibrate_controller.userFunc0x18ba4f0(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Gamepads__A_Vibrate_controller.userFunc0x19efde8(runtimeScene, eventsFunctionContext);
 
 }
 
