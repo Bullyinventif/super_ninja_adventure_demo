@@ -9,7 +9,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents = {};
 gdjs.evtsExt__CommandesTactiles__onScenePreEvents.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x17bf570 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x19529c0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
   if (!gdjs.tactile) gdjs.tactile = (() => {
     const CLE = "super_ninja_reglages";
@@ -42,9 +42,11 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x17bf570 = function G
 
     // ----- Plein écran -----
     const fenetre = () => { const r = scene.getGame().getRenderer(); return r.getElectronRemote && r.getElectronRemote() ? r : null; };
+    const appli = /SuperNinjaAppli/.test(navigator.userAgent); // appli Android : toujours en grand écran
     T.pleinPossible = () => !!(fenetre() || document.fullscreenEnabled || document.webkitFullscreenEnabled);
     T.plein = () => { const f = fenetre(); return f ? !!f.isFullScreen() : !!(document.fullscreenElement || document.webkitFullscreenElement); };
     T.basculerPlein = () => {
+      if (appli) { son("Son choix.wav", 60, 1.15); return; }
       if (!T.pleinPossible()) { son("Son erreur.wav", 50); return; }
       son("Son choix.wav", 60, 1.15);
       const f = fenetre(), d = document.documentElement;
@@ -445,9 +447,9 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x17bf570 = function G
           ecrit(M("val", "UiTexte", 105), Math.round(T.taille * 100) + " %", cx + 158, y2, 110, 28, "255;228;92");
           boite(M("plus", "UiOcto", 105), cx + 246, y2, 72, 72, T.taille < 1.5 ? "59;127;214" : "139;143;156"); ecrit(M("plusT", "UiTexte", 106), "+", cx + 246, y2, 72, 40, "255;255;255");
           Z.push({ k: "moins", x: cx + 68, y: y2, w: 90, h: 90 }, { k: "plus", x: cx + 246, y: y2, w: 90, h: 90 });
-          const ok = T.pleinPossible(), plein = ok && T.plein();
+          const ok = appli || T.pleinPossible(), plein = appli || (ok && T.plein());
           boite(M("l3", "UiPanneau", 104), cx, y3, 580, 80, "18;63;71"); ecrit(M("t3", "UiTexte", 105), "Grand écran", cx - 138, y3, 290, 25, "255;255;255");
-          boite(M("etat", "UiPanneau", 105), cx + 157, y3, 250, 58, plein ? "76;154;63" : "139;143;156"); ecrit(M("etatT", "UiTexte", 106), !ok ? "Pas possible ici" : plein ? "Activé" : "Désactivé", cx + 157, y3, 250, 23, "255;255;255");
+          boite(M("etat", "UiPanneau", 105), cx + 157, y3, 250, 58, plein ? "76;154;63" : "139;143;156"); ecrit(M("etatT", "UiTexte", 106), appli ? "Toujours" : !ok ? "Pas possible ici" : plein ? "Activé" : "Désactivé", cx + 157, y3, 250, 23, "255;255;255");
           Z.push({ k: "plein", x: cx, y: y3, w: 590, h: 90 });
           if (quatre) {
             const P = gdjs.sauvegarde, non = P ? P.empeche() : "";
@@ -470,7 +472,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.eventsList0 = function(runtime
 {
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x17bf570(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x19529c0(runtimeScene, eventsFunctionContext);
 
 }
 
