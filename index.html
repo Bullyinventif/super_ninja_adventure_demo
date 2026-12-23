@@ -48,23 +48,36 @@
 	</style>
     <script id="ecran">
 (function () {
-  var v = window.visualViewport, d = document.documentElement, vu = "";
-  function large() { return Math.round(v ? v.width : d.clientWidth) || 1; }
-  function haut() { return Math.round(v ? v.height : d.clientHeight) || 1; }
-  // Le moteur lit innerWidth et innerHeight : on lui donne la taille réellement visible.
+  var v = window.visualViewport, d = document.documentElement, vu = "", couche = false, l = 1, h = 1, gx = 0, gy = 0;
+  // Partie réellement visible de l'écran. Téléphone tenu debout (ou rotation verrouillée) : le jeu est dessiné couché.
+  function mesurer() {
+    l = Math.round(v ? v.width : d.clientWidth) || 1; h = Math.round(v ? v.height : d.clientHeight) || 1;
+    gx = v ? v.pageLeft : 0; gy = v ? v.pageTop : 0;
+    couche = h > l && navigator.maxTouchPoints > 0 && window.matchMedia("(pointer: coarse)").matches;
+  }
+  mesurer();
+  // Le moteur lit innerWidth et innerHeight : on lui donne la taille du jeu.
   try {
-    Object.defineProperty(window, "innerWidth", { configurable: true, get: large });
-    Object.defineProperty(window, "innerHeight", { configurable: true, get: haut });
+    Object.defineProperty(window, "innerWidth", { configurable: true, get: function () { mesurer(); return couche ? h : l; } });
+    Object.defineProperty(window, "innerHeight", { configurable: true, get: function () { mesurer(); return couche ? l : h; } });
   } catch (e) {}
+  // Il lit aussi pageX et pageY pour les touchers et la souris : on les donne dans le sens du jeu.
+  [window.Touch, window.MouseEvent].forEach(function (C) {
+    var X = C && Object.getOwnPropertyDescriptor(C.prototype, "pageX"), Y = C && Object.getOwnPropertyDescriptor(C.prototype, "pageY");
+    if (!X || !Y || !X.get || !Y.get) return;
+    Object.defineProperty(C.prototype, "pageX", { configurable: true, enumerable: true, get: function () { return couche ? Y.get.call(this) - gy : X.get.call(this) - gx; } });
+    Object.defineProperty(C.prototype, "pageY", { configurable: true, enumerable: true, get: function () { return couche ? l - (X.get.call(this) - gx) : Y.get.call(this) - gy; } });
+  });
   var s = document.createElement("style");
-  s.textContent = "html,body{position:fixed;left:0;top:0;width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}canvas{touch-action:none}";
+  s.textContent = "html,body{position:fixed;left:0;top:0;width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}body{transform-origin:0 0}canvas{touch-action:none}";
   document.head.appendChild(s);
   function suivre() {
     var c = document.querySelector("body > canvas"); if (!c) return;
-    var x = v ? Math.round(v.pageLeft) : 0, y = v ? Math.round(v.pageTop) : 0, etat = [large(), haut(), x, y].join();
-    if (etat === vu && Math.abs(c.offsetWidth - large()) < 2 && Math.abs(c.offsetHeight - haut()) < 2) return;
-    vu = etat; window.dispatchEvent(new Event("resize"));
-    if (x || y) [c, c.nextElementSibling].forEach(function (e) { if (e && e.style.left) { e.style.left = parseFloat(e.style.left) + x + "px"; e.style.top = parseFloat(e.style.top) + y + "px"; } });
+    mesurer(); var L = couche ? h : l, H = couche ? l : h, etat = [L, H, gx, gy, couche].join();
+    if (etat === vu && Math.abs(c.offsetWidth - L) < 2 && Math.abs(c.offsetHeight - H) < 2) return;
+    vu = etat; var b = document.body.style;
+    b.left = gx + "px"; b.top = gy + "px"; b.width = L + "px"; b.height = H + "px"; b.transform = couche ? "translateX(" + l + "px) rotate(90deg)" : "none";
+    window.dispatchEvent(new Event("resize"));
   }
   setInterval(suivre, 250);
   if (v) { v.addEventListener("resize", suivre); v.addEventListener("scroll", suivre); }
