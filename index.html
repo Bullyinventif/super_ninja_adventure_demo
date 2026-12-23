@@ -2,6 +2,27 @@
 <html>
 <head>
     <meta charset="UTF-8"/>
+<script id="secours">
+(function () {
+  var cle = "sna_essais", n = 3, rate = false;
+  try { n = +sessionStorage.getItem(cle) || 0; } catch (e) {}
+  window.addEventListener("error", function (e) {
+    if (rate || !e.target || e.target.tagName !== "SCRIPT") return;
+    rate = true;
+    if (n < 3) { sessionStorage.setItem(cle, n + 1); setTimeout(function () { location.reload(); }, 800 * (n + 1)); }
+  }, true);
+  window.addEventListener("load", function () {
+    if (!rate) { try { sessionStorage.removeItem(cle); } catch (e) {} return; }
+    if (n < 3) return;
+    var d = document.createElement("div");
+    d.textContent = "Le jeu n'a pas pu se charger. Touche l'écran pour réessayer.";
+    d.style.cssText = "position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#bfeef7;color:#1e374b;font:bold 22px sans-serif";
+    d.onclick = function () { try { sessionStorage.removeItem(cle); } catch (e) {} location.reload(); };
+    document.body.appendChild(d);
+  });
+})();
+</script>
+
     <link rel="manifest" href="manifest.webmanifest">
 
     <meta name="apple-mobile-web-app-capable" content="yes">
