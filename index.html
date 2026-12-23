@@ -29,7 +29,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <meta name="theme-color" content="#000000" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
 	<style>
 		body {
@@ -46,7 +46,34 @@
 
         
 	</style>
-    <!-- Libs and GDJS core files : -->
+    <script id="ecran">
+(function () {
+  var v = window.visualViewport, d = document.documentElement, vu = "";
+  function large() { return Math.round(v ? v.width : d.clientWidth) || 1; }
+  function haut() { return Math.round(v ? v.height : d.clientHeight) || 1; }
+  // Le moteur lit innerWidth et innerHeight : on lui donne la taille réellement visible.
+  try {
+    Object.defineProperty(window, "innerWidth", { configurable: true, get: large });
+    Object.defineProperty(window, "innerHeight", { configurable: true, get: haut });
+  } catch (e) {}
+  var s = document.createElement("style");
+  s.textContent = "html,body{position:fixed;left:0;top:0;width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}canvas{touch-action:none}";
+  document.head.appendChild(s);
+  function suivre() {
+    var c = document.querySelector("body > canvas"); if (!c) return;
+    var x = v ? Math.round(v.pageLeft) : 0, y = v ? Math.round(v.pageTop) : 0, etat = [large(), haut(), x, y].join();
+    if (etat === vu && Math.abs(c.offsetWidth - large()) < 2 && Math.abs(c.offsetHeight - haut()) < 2) return;
+    vu = etat; window.dispatchEvent(new Event("resize"));
+    if (x || y) [c, c.nextElementSibling].forEach(function (e) { if (e && e.style.left) { e.style.left = parseFloat(e.style.left) + x + "px"; e.style.top = parseFloat(e.style.top) + y + "px"; } });
+  }
+  setInterval(suivre, 250);
+  if (v) { v.addEventListener("resize", suivre); v.addEventListener("scroll", suivre); }
+  ["orientationchange", "fullscreenchange", "pageshow"].forEach(function (n) { window.addEventListener(n, function () { setTimeout(suivre, 60); }); });
+  // Safari ignore « user-scalable=no » : on refuse le zoom à deux doigts.
+  document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+})();
+</script>
+<!-- Libs and GDJS core files : -->
 		<script src="libs/jshashtable.js" crossorigin="anonymous"></script>
 	<script src="logger.js" crossorigin="anonymous"></script>
 	<script src="gd.js" crossorigin="anonymous"></script>
