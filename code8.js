@@ -49,7 +49,7 @@ gdjs.Carte_32des_32mondesCode.GDUiTactileObjects1= [];
 gdjs.Carte_32des_32mondesCode.GDUiTactileObjects2= [];
 
 
-gdjs.Carte_32des_32mondesCode.userFunc0x1542598 = function GDJSInlineCode(runtimeScene) {
+gdjs.Carte_32des_32mondesCode.userFunc0x1f287e0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Carte des mondes : le capitaine déroule sa carte, on choisit le monde où naviguer.
   const C = runtimeScene.__mondes || (runtimeScene.__mondes = { t: 0, init: false, choix: 1, voyage: -1, tv: 0, touches: {}, msg: "", msgT: -9 });
@@ -217,7 +217,7 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.Carte_32des_32mondesCode.userFunc0x1542598(runtimeScene);
+gdjs.Carte_32des_32mondesCode.userFunc0x1f287e0(runtimeScene);
 
 }
 
@@ -234,7 +234,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.runtimeScene.areSceneAssetsLoaded(runtimeScene, runtimeScene.getGame().getVariables().getFromIndex(37).getAsString());
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(21914372);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(22447660);
 }
 }
 }

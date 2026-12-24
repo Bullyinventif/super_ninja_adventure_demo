@@ -16,7 +16,7 @@
     if (!rate) { try { sessionStorage.removeItem(cle); } catch (e) {} return; }
     if (n < 3) return;
     var d = document.createElement("div");
-    d.textContent = "Le jeu n'a pas pu se charger. Touche l'écran pour réessayer.";
+    d.textContent = { fr: "Le jeu n'a pas pu se charger. Touche l'écran pour réessayer.", es: "No se ha podido cargar el juego. Toca la pantalla para reintentar." }[(function () { try { return localStorage.getItem("super_ninja_langue"); } catch (e) {} })() || navigator.language.slice(0, 2)] || "The game could not load. Tap the screen to try again.";
     d.style.cssText = "position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#bfeef7;color:#1e374b;font:bold 22px sans-serif";
     d.onclick = function () { try { sessionStorage.removeItem(cle); } catch (e) {} location.reload(); };
     document.body.appendChild(d);

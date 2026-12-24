@@ -9,7 +9,7 @@ gdjs.evtsExt__Gamepads__onSceneLoaded = {};
 gdjs.evtsExt__Gamepads__onSceneLoaded.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__Gamepads__onSceneLoaded.userFunc0x18675f8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Gamepads__onSceneLoaded.userFunc0x159f900 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 gdjs._extensionController.addFrameBeginningTaskIfNeeded(runtimeScene);
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__Gamepads__onSceneLoaded.eventsList0 = function(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Gamepads__onSceneLoaded.userFunc0x18675f8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Gamepads__onSceneLoaded.userFunc0x159f900(runtimeScene, eventsFunctionContext);
 
 }
 

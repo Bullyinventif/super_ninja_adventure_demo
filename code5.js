@@ -463,7 +463,7 @@ gdjs.W_451_95L_452_32For_234tCode.GDUiTactileObjects5= [];
 gdjs.W_451_95L_452_32For_234tCode.GDUiTactileObjects6= [];
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b513d0 = function GDJSInlineCode(runtimeScene) {
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1bf9a30 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   const modele = { "W-1 Île principale": "grande_ile.glb", "W-1_L-1 Plaine": "ile_plaine.glb", "W-1_L-2 Forêt": "ile_foret.glb", "W-1_L-3 Montagne": "ile_montagne.glb", "W-1_L-1 Moulin": "moulin_salles.glb", "W-2 Île médiévale": "ile_medievale.glb", "W-2 Château": "chateau_salles.glb", "W-0_L-1 Entraînement": "proto_damier.glb" }[runtimeScene.getName()];
       if (!modele) return;
@@ -482,7 +482,7 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList0 = function(runtimeScene) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b513d0(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1bf9a30(runtimeScene);
 
 }
 
@@ -690,7 +690,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.runtimeScene.getTimerElapsedTimeInSecondsOrNaN(runtimeScene, "Aide") > 16;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(10968924);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(10841500);
 }
 }
 if (isConditionTrue_0) {
@@ -704,7 +704,7 @@ gdjs.copyArray(runtimeScene.getObjects("TexteAide"), gdjs.W_451_95L_452_32For_23
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x17ab300 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x16151a0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   const game = runtimeScene.getGame();
   const input = game.getInputManager();
@@ -1081,7 +1081,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b60bc8 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1a1a278 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Écran tactile : joystick, course et caméra au doigt (extension CommandesTactiles).
   if (gdjs.tactile) {
@@ -1124,7 +1124,7 @@ let isConditionTrue_0 = false;
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x17ab300(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x16151a0(runtimeScene);
 
 }
 
@@ -1160,7 +1160,7 @@ let isConditionTrue_0 = false;
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b60bc8(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1a1a278(runtimeScene);
 
 }
 
@@ -6292,7 +6292,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1bb4258 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x199f4a0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Bruits de pas : bois dans le moulin, neige en montagne, herbe ailleurs.
   const vars = runtimeScene.getVariables(), ninja = runtimeScene.getObjects("Ninja")[0];
@@ -6523,12 +6523,12 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList51(runtimeScene);
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1bb4258(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x199f4a0(runtimeScene);
 
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b0f0d8 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1664a98 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   const VITESSE = 3000, TURBO = 9000; // en pixels par seconde (une case = 200)
   const jeu = runtimeScene.getGame(), vars = runtimeScene.getVariables(), globales = jeu.getVariables();
@@ -6767,12 +6767,12 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b0f0d8(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1664a98(runtimeScene);
 
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0xf96660 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x16b6d48 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // ZoomCamera multiplie la distance de départ de la scène (620 sur les îles, 380 au château), entre 0,55 et 2,6.
   const S = runtimeScene, V = S.getVariables(), G = S.getGame().getVariables();
@@ -6793,7 +6793,7 @@ gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b0f0d8(runtimeScene);
   G.get("ZoomCamera").setNumber(z);
   V.get("CamDistance").setNumber(base * z);
 };
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1f298a0 = function GDJSInlineCode(runtimeScene) {
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1741ce8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   const CARTE = runtimeScene.__carte || ["00000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000","00000000000000000333444455554000000000000000","00000000000000000333444455554333300000000000","00000000000000133333444455554333300000000000","00000000001111133333444444444333310000000000","00000000112222233333444444444333311100000000","00000001112222233333444444444333311110000000","00000011222222222111111111111122222221000000","00000111222222222111111111111122222221000000","00001111222222222111111111111122222222000000","00001111222222222111111111111122222222100000","00001111222222222111111111111122222222100000","00001111122222222111111111111122222222000000","00001111122222222111111111111122222211000000","00000111111111111111111111111122222211000000","00000111111111111111111111111111111111000000","00000011111111111111111111111111111110000000","00000011111111111111111111111111111110000000","00000001111111111111111111111111111100000000","00000000111111111111111111111111111000000000","00000000011111111111111111111111111000000000","00000000001111111111111111111111110000000000","00000000000111111111111111111111100000000000","00000000000001111111111111111111100000000000","00000000000000011111111111111110000000000000","00000000000000000000011111111000000000000000"];
   const vars = runtimeScene.getVariables();
@@ -6851,7 +6851,7 @@ gdjs.W_451_95L_452_32For_234tCode.userFunc0x1f298a0 = function GDJSInlineCode(ru
   const dt = runtimeScene.getElapsedTime() / 1000;
   vars.get("CamDistanceReelle").setNumber(actuelle + (libre - actuelle) * (1 - Math.exp(-(libre < actuelle ? 18 : 4) * dt)));
 };
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1a05ab0 = function GDJSInlineCode(runtimeScene, objects) {
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x19d4120 = function GDJSInlineCode(runtimeScene, objects) {
 "use strict";
   const vars = runtimeScene.getVariables();
   const n = (nom) => vars.get(nom).getAsNumber();
@@ -6894,7 +6894,7 @@ gdjs.copyArray(runtimeScene.getObjects("Ninja"), gdjs.W_451_95L_452_32For_234tCo
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0xf96660(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x16b6d48(runtimeScene);
 
 }
 
@@ -6902,7 +6902,7 @@ gdjs.W_451_95L_452_32For_234tCode.userFunc0xf96660(runtimeScene);
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1f298a0(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1741ce8(runtimeScene);
 
 }
 
@@ -6953,12 +6953,12 @@ objects.push.apply(objects,gdjs.W_451_95L_452_32For_234tCode.GDtree_9595pineObje
 objects.push.apply(objects,gdjs.W_451_95L_452_32For_234tCode.GDtree_9595tall_9595foretObjects1);
 objects.push.apply(objects,gdjs.W_451_95L_452_32For_234tCode.GDtree_9595autumn_9595foretObjects1);
 objects.push.apply(objects,gdjs.W_451_95L_452_32For_234tCode.GDtree_9595autumn_9595tall_9595foretObjects1);
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1a05ab0(runtimeScene, objects);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x19d4120(runtimeScene, objects);
 
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b608c0 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1a714e8 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Attaque ciblée et combo (toutes les îles). En l'air, un viseur se verrouille sur l'ennemi le plus proche (choisi par 2.2) ;
   // chaque ennemi touché par la roulade aérienne sans retoucher le sol fait monter le combo (ComboCompte, limité par ComboMax).
@@ -7065,7 +7065,7 @@ gdjs.W_451_95L_452_32For_234tCode.userFunc0x1a05ab0(runtimeScene, objects);
   }
 };
 gdjs.W_451_95L_452_32For_234tCode.mapOfGDgdjs_9546W_9595451_959595L_9595452_959532For_9595234tCode_9546GDJaugeEnduranceObjects3Objects = Hashtable.newFrom({"JaugeEndurance": gdjs.W_451_95L_452_32For_234tCode.GDJaugeEnduranceObjects3});
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1bebda0 = function GDJSInlineCode(runtimeScene, objects) {
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x19ab580 = function GDJSInlineCode(runtimeScene, objects) {
 "use strict";
   const jauge = objects[0], ninja = runtimeScene.getObjects("Ninja")[0];
   if (!jauge || !ninja) return;
@@ -7132,7 +7132,7 @@ gdjs.W_451_95L_452_32For_234tCode.GDJaugeEnduranceObjects3.length = 0;
 gdjs.copyArray(runtimeScene.getObjects("JaugeEndurance"), gdjs.W_451_95L_452_32For_234tCode.GDJaugeEnduranceObjects2);
 
 const objects = gdjs.W_451_95L_452_32For_234tCode.GDJaugeEnduranceObjects2;
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1bebda0(runtimeScene, objects);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x19ab580(runtimeScene, objects);
 
 }
 
@@ -7327,7 +7327,7 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b608c0(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1a714e8(runtimeScene);
 
 }
 
@@ -7347,7 +7347,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.runtimeScene.getTimerElapsedTimeInSecondsOrNaN(runtimeScene, "Fin") > 1.2;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11191140);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11063764);
 }
 }
 if (isConditionTrue_0) {
@@ -7394,7 +7394,7 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList57(runtimeScene);} //End of subevent
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1f3d5b8 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x19cf630 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Nuages autour de l'axe de chute, sans en mettre sur le trajet de la caméra.
   let graine = 9;
@@ -7415,7 +7415,7 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList59 = function(runtimeScene) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1f3d5b8(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x19cf630(runtimeScene);
 
 }
 
@@ -7482,7 +7482,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x176cb98 = function GDJSInlineCode(runtimeScene, objects) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1c07a98 = function GDJSInlineCode(runtimeScene, objects) {
 "use strict";
   // Réglages de la scène, en secondes : départ de la caméra, impact, retour vers la vue de jeu, fin.
   const DESCENTE = 2.4, IMPACT = 7.6, RETOUR = 9.4, FIN = 11.2, VITESSE = 1350;
@@ -7578,7 +7578,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("NinjaIntro"), gdjs.W_451_95L_452_32For_234tCode.GDNinjaIntroObjects3);
 
 const objects = gdjs.W_451_95L_452_32For_234tCode.GDNinjaIntroObjects3;
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x176cb98(runtimeScene, objects);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1c07a98(runtimeScene, objects);
 
 }
 
@@ -7657,7 +7657,7 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList61(runtimeScene);} //End of subevent
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x171c9b0 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x16743b0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   runtimeScene.__projeterSable = 34;
 };
@@ -7681,7 +7681,7 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x171c9b0(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x16743b0(runtimeScene);
 
 }
 
@@ -7718,7 +7718,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11213260);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11085884);
 }
 }
 }
@@ -7800,7 +7800,7 @@ gdjs.copyArray(runtimeScene.getObjects("NinjaIntro"), gdjs.W_451_95L_452_32For_2
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x15e3390 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1678970 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   runtimeScene.__projeterSable = 18;
 };
@@ -7809,13 +7809,13 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList66 = function(runtimeScene) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x15e3390(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1678970(runtimeScene);
 
 }
 
 
 };gdjs.W_451_95L_452_32For_234tCode.mapOfGDgdjs_9546W_9595451_959595L_9595452_959532For_9595234tCode_9546GDPoussiereObjects3Objects = Hashtable.newFrom({"Poussiere": gdjs.W_451_95L_452_32For_234tCode.GDPoussiereObjects3});
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1690ae8 = function GDJSInlineCode(runtimeScene, objects) {
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1ae3898 = function GDJSInlineCode(runtimeScene, objects) {
 "use strict";
   const dt = runtimeScene.getElapsedTime() / 1000;
   for (const motte of objects) {
@@ -7902,7 +7902,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11221316);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11093940);
 }
 }
 }
@@ -7975,7 +7975,7 @@ gdjs.W_451_95L_452_32For_234tCode.GDPoussiereObjects3.length = 0;
 
 
 const objects = [];
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1690ae8(runtimeScene, objects);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1ae3898(runtimeScene, objects);
 
 }
 
@@ -8331,14 +8331,14 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList70(runtimeScene);
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b53d28 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1606b38 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Entrée, ou + sur la manette : passer la scène en cours.
   runtimeScene.__passer = false;
   // Écran tactile : lever le doigt d'un bouton du jeu ne valide pas une deuxième fois.
   if (gdjs.tactile && gdjs.tactile.bouton) { const V = runtimeScene.getVariables(); V.get("ValiderAppuye").setBoolean(V.get("ActionAppuyee").getAsBoolean()); }
 };
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b291e0 = function GDJSInlineCode(runtimeScene) {
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x19aea98 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   runtimeScene.__passer = true;
 };
@@ -8347,7 +8347,7 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList72 = function(runtimeScene) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b291e0(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x19aea98(runtimeScene);
 
 }
 
@@ -8518,7 +8518,7 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b53d28(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1606b38(runtimeScene);
 
 }
 
@@ -8632,7 +8632,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x187a678 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x169f688 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   if (runtimeScene.getName() !== "W-0_L-0 Île du début") return;
   const vars = runtimeScene.getVariables(), globales = runtimeScene.getGame().getVariables();
@@ -8919,10 +8919,10 @@ if ((runtimeScene.__passer || A.sauteArrivee) && etape !== "retour") {
     A.nom.setX(cx - 440); A.nom.setY(417); A.nom.hide(A.ouvre < 0.15);
     A.parole.setX(cx - 395); A.parole.setY(482);
     const avant = Math.floor(A.lettres);
-    if (A.ouvre > 0.25) A.lettres = Math.min(ligne.texte.length, A.lettres + 46 * dt);
-    const lettres = Math.floor(A.lettres), complet = lettres >= ligne.texte.length;
+    if (A.ouvre > 0.25) A.lettres = Math.min(gdjs.langue.dire(ligne.texte).length, A.lettres + 46 * dt);
+    const lettres = Math.floor(A.lettres), complet = lettres >= gdjs.langue.dire(ligne.texte).length;
     if (Math.floor(avant / 3) !== Math.floor(lettres / 3) && !complet) jouer("parole");
-    A.parole.setString(ligne.texte.slice(0, lettres) || " ");
+    A.parole.setString(gdjs.langue.dire(ligne.texte).slice(0, lettres) || " ");
     animer(marin, complet ? "idle" : "interact-right");
     if (!complet && marin.getBehavior("Animation").hasAnimationEnded()) marin.setAnimationElapsedTime(0);
     // Plans de caméra
@@ -8970,7 +8970,7 @@ if ((runtimeScene.__passer || A.sauteArrivee) && etape !== "retour") {
     }
     if (complet && tl > 0.4) inviter(cx + 395, 590, "");
     if (valider && A.ouvre > 0.3) {
-      if (!complet) A.lettres = ligne.texte.length;
+      if (!complet) A.lettres = gdjs.langue.dire(ligne.texte).length;
       else {
         jouer("choix");
         if (A.boutons) { for (const o of [A.actif, ...A.boutons.flatMap((b) => [b.o, b.mot])]) { o.deleteFromScene(runtimeScene); A.objets.splice(A.objets.indexOf(o), 1); } A.boutons = null; }
@@ -9131,7 +9131,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11347268);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11202956);
 }
 }
 if (isConditionTrue_0) {
@@ -9153,7 +9153,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11348764);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(11204452);
 }
 }
 if (isConditionTrue_0) {
@@ -9333,7 +9333,7 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList73(runtimeScene);
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x187a678(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x169f688(runtimeScene);
 
 }
 
@@ -9396,7 +9396,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b11148 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1611c50 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Améliorations : effets des niveaux achetés, cœurs, cristaux lâchés par les ennemis, descente mortelle et écran d'améliorations.
 const jeu = runtimeScene.getGame(), G = jeu.getVariables(), V = runtimeScene.getVariables();
@@ -9733,12 +9733,12 @@ gdjs.W_451_95L_452_32For_234tCode.eventsList76 = function(runtimeScene) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b11148(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x1611c50(runtimeScene);
 
 }
 
 
-};gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b51d98 = function GDJSInlineCode(runtimeScene) {
+};gdjs.W_451_95L_452_32For_234tCode.userFunc0x18e1128 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Script commun à l'île principale, l'île de la plaine et l'île de la forêt.
   // Les scènes portent des noms lisibles (W-monde_L-île) ; le script garde des identifiants courts.
@@ -9980,10 +9980,10 @@ gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b11148(runtimeScene);
     D.nom.setX(vif.cx - 440); D.nom.setY(417); D.nom.hide(D.ouvre < 0.15);
     D.parole.setX(vif.cx - 395); D.parole.setY(482);
     const avant = Math.floor(D.lettres);
-    if (D.ouvre > 0.25) D.lettres = Math.min(ligne.texte.length, D.lettres + 46 * vif.dt);
-    const lettres = Math.floor(D.lettres), complet = lettres >= ligne.texte.length;
+    if (D.ouvre > 0.25) D.lettres = Math.min(gdjs.langue.dire(ligne.texte).length, D.lettres + 46 * vif.dt);
+    const lettres = Math.floor(D.lettres), complet = lettres >= gdjs.langue.dire(ligne.texte).length;
     if (Math.floor(avant / 3) !== Math.floor(lettres / 3) && !complet) jouer("parole");
-    D.parole.setText(ligne.texte.slice(0, lettres) || " ");
+    D.parole.setText(gdjs.langue.dire(ligne.texte).slice(0, lettres) || " ");
     if (parleur) {
       animer(parleur, complet ? "idle" : "interact-right");
       if (!complet && parleur.hasAnimationEnded()) parleur.setAnimationElapsedTime(0);
@@ -10017,7 +10017,7 @@ gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b11148(runtimeScene);
     }
     if (complet && D.tl > 0.4) inviter(vif.cx + 395, 590, "");
     if (!valider || D.ouvre < 0.3) return false;
-    if (!complet) { D.lettres = ligne.texte.length; return false; }
+    if (!complet) { D.lettres = gdjs.langue.dire(ligne.texte).length; return false; }
     jouer("choix");
     if (D.boutons) { A.choisi = D.choix; for (const o of [D.actif, ...D.boutons.flatMap((b) => [b.o, b.mot])]) jeter(o); D.boutons = null; }
     D.i++; D.lettres = 0; D.tl = 0; D.neuf = true;
@@ -11873,7 +11873,7 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.W_451_95L_452_32For_234tCode.userFunc0x1b51d98(runtimeScene);
+gdjs.W_451_95L_452_32For_234tCode.userFunc0x18e1128(runtimeScene);
 
 }
 
