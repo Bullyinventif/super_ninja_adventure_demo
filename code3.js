@@ -51,7 +51,7 @@ gdjs.W_451_32Carte_32des_32_238lesCode.GDUiTactileObjects1= [];
 gdjs.W_451_32Carte_32des_32_238lesCode.GDUiTactileObjects2= [];
 
 
-gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x1c0f570 = function GDJSInlineCode(runtimeScene) {
+gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x1b50448 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   const C = runtimeScene.__voyage || (runtimeScene.__voyage = { t: 0, u: 0, brumes: null, fin: 0 });
   const dt = Math.min(0.05, runtimeScene.getElapsedTime() / 1000);
@@ -192,7 +192,7 @@ gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x1c0f570 = function GDJSInlineCo
   if (voile > 0) { cadre.setFillColor("191;238;247"); cadre.setFillOpacity(255 * voile); cadre.drawRectangle(G, -4, D, 724); texte.setOpacity(255 * (1 - voile)); } else texte.setOpacity(255);
   runtimeScene.getVariables().get("VoyageFini").setBoolean(C.fin > 1.8 || !!runtimeScene.getGame().__passer);
 };
-gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x1bf9a30 = function GDJSInlineCode(runtimeScene) {
+gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x19ef358 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   runtimeScene.getGame().__passer = true;
 };
@@ -201,7 +201,7 @@ gdjs.W_451_32Carte_32des_32_238lesCode.eventsList0 = function(runtimeScene) {
 {
 
 
-gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x1bf9a30(runtimeScene);
+gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x19ef358(runtimeScene);
 
 }
 
@@ -227,7 +227,7 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x1c0f570(runtimeScene);
+gdjs.W_451_32Carte_32des_32_238lesCode.userFunc0x1b50448(runtimeScene);
 
 }
 
@@ -292,7 +292,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.runtimeScene.areSceneAssetsLoaded(runtimeScene, runtimeScene.getGame().getVariables().getFromIndex(37).getAsString());
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(21035852);
+{isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(21154692);
 }
 }
 }

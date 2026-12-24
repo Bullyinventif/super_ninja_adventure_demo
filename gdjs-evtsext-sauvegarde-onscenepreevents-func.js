@@ -9,7 +9,7 @@ gdjs.evtsExt__Sauvegarde__onScenePreEvents = {};
 gdjs.evtsExt__Sauvegarde__onScenePreEvents.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__Sauvegarde__onScenePreEvents.userFunc0x1532968 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Sauvegarde__onScenePreEvents.userFunc0x1fa0fc8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
   if (!gdjs.sauvegarde) gdjs.sauvegarde = (() => {
     const CLE = "super_ninja_partie", VERSION = 1, SECOURS = "W-1 Île principale";
@@ -134,7 +134,7 @@ gdjs.evtsExt__Sauvegarde__onScenePreEvents.eventsList0 = function(runtimeScene, 
 {
 
 
-gdjs.evtsExt__Sauvegarde__onScenePreEvents.userFunc0x1532968(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Sauvegarde__onScenePreEvents.userFunc0x1fa0fc8(runtimeScene, eventsFunctionContext);
 
 }
 

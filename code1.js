@@ -386,7 +386,7 @@ elseEventsChainSatisfied = true;
 
 }
 
-};gdjs.TitreCode.userFunc0x1859ab8 = function GDJSInlineCode(runtimeScene, objects) {
+};gdjs.TitreCode.userFunc0x1b32098 = function GDJSInlineCode(runtimeScene, objects) {
 "use strict";
   const t = runtimeScene.getTimeManager().getTimeFromStart() / 1000;
   const dt = runtimeScene.getElapsedTime() / 1000;
@@ -424,7 +424,7 @@ gdjs.TitreCode.eventsList4 = function(runtimeScene) {
 gdjs.copyArray(runtimeScene.getObjects("NinjaIntro"), gdjs.TitreCode.GDNinjaIntroObjects2);
 
 const objects = gdjs.TitreCode.GDNinjaIntroObjects2;
-gdjs.TitreCode.userFunc0x1859ab8(runtimeScene, objects);
+gdjs.TitreCode.userFunc0x1b32098(runtimeScene, objects);
 
 }
 
@@ -456,7 +456,7 @@ gdjs.copyArray(runtimeScene.getObjects("Titre"), gdjs.TitreCode.GDTitreObjects1)
 }
 
 
-};gdjs.TitreCode.userFunc0x16beb08 = function GDJSInlineCode(runtimeScene) {
+};gdjs.TitreCode.userFunc0x18e3168 = function GDJSInlineCode(runtimeScene) {
 "use strict";
   // Choix de l'écran titre. Au milieu : Jouer, ou Continuer dès qu'une partie est sauvegardée (choisi par défaut).
   // À droite : Entraînement (icône : cible du kit prototype Kenney, CC0). À gauche, s'il y a une partie : Nouvelle partie.
@@ -555,7 +555,7 @@ gdjs.TitreCode.eventsList5 = function(runtimeScene) {
 {
 
 
-gdjs.TitreCode.userFunc0x16beb08(runtimeScene);
+gdjs.TitreCode.userFunc0x18e3168(runtimeScene);
 
 }
 

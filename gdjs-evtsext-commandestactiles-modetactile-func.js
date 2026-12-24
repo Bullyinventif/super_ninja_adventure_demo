@@ -9,7 +9,7 @@ gdjs.evtsExt__CommandesTactiles__ModeTactile = {};
 gdjs.evtsExt__CommandesTactiles__ModeTactile.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__CommandesTactiles__ModeTactile.userFunc0x17e8470 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__CommandesTactiles__ModeTactile.userFunc0x17c5b38 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
   eventsFunctionContext.returnValue = !!(gdjs.tactile && gdjs.tactile.actif);
 };
@@ -29,7 +29,7 @@ let isConditionTrue_0 = false;
 {
 
 
-gdjs.evtsExt__CommandesTactiles__ModeTactile.userFunc0x17e8470(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__CommandesTactiles__ModeTactile.userFunc0x17c5b38(runtimeScene, eventsFunctionContext);
 
 }
 

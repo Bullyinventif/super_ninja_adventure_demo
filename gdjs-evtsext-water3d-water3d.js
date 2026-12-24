@@ -254,7 +254,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onCreatedContext.GDAreaPlacehol
 gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onCreatedContext.GDAreaPlaceholderObjects2= [];
 
 
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onCreatedContext.userFunc0x15c60a0 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onCreatedContext.userFunc0x17e66f8 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
 "use strict";
 /** @type {gdjs.CustomRuntimeObject3D} */
 const object = objects[0];
@@ -283,7 +283,7 @@ let isConditionTrue_0 = false;
 gdjs.copyArray(eventsFunctionContext.getObjects("Object"), gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onCreatedContext.GDObjectObjects1);
 
 const objects = gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onCreatedContext.GDObjectObjects1;
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onCreatedContext.userFunc0x15c60a0(runtimeScene, objects, eventsFunctionContext);
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onCreatedContext.userFunc0x17e66f8(runtimeScene, objects, eventsFunctionContext);
 
 }
 
@@ -379,7 +379,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.GDObjectObject
 gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.GDAreaPlaceholderObjects1= [];
 
 
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.userFunc0x1fa2260 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.userFunc0x185d040 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
 "use strict";
 /** @type {gdjs.CustomRuntimeObject3D} */
 const object = objects[0];
@@ -392,7 +392,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.eventsList0 = 
 gdjs.copyArray(eventsFunctionContext.getObjects("Object"), gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.GDObjectObjects1);
 
 const objects = gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.GDObjectObjects1;
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.userFunc0x1fa2260(runtimeScene, objects, eventsFunctionContext);
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onDestroyContext.userFunc0x185d040(runtimeScene, objects, eventsFunctionContext);
 
 }
 
@@ -483,7 +483,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.GDObjec
 gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.GDAreaPlaceholderObjects1= [];
 
 
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.userFunc0x1fa2260 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.userFunc0x185d040 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
 "use strict";
 /** @type {gdjs.CustomRuntimeObject3D} */
 const object = objects[0];
@@ -501,7 +501,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.eventsL
 gdjs.copyArray(eventsFunctionContext.getObjects("Object"), gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.GDObjectObjects1);
 
 const objects = gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.GDObjectObjects1;
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.userFunc0x1fa2260(runtimeScene, objects, eventsFunctionContext);
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.doStepPostEventsContext.userFunc0x185d040(runtimeScene, objects, eventsFunctionContext);
 
 }
 
@@ -592,7 +592,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.GDObjectO
 gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.GDAreaPlaceholderObjects1= [];
 
 
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.userFunc0x1fa2260 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.userFunc0x185d040 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
 "use strict";
 /** @type {gdjs.CustomRuntimeObject3D} */
 const object = objects[0];
@@ -605,7 +605,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.eventsLis
 gdjs.copyArray(eventsFunctionContext.getObjects("Object"), gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.GDObjectObjects1);
 
 const objects = gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.GDObjectObjects1;
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.userFunc0x1fa2260(runtimeScene, objects, eventsFunctionContext);
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.onHotReloadingContext.userFunc0x185d040(runtimeScene, objects, eventsFunctionContext);
 
 }
 
@@ -696,7 +696,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.GDObjectObjects
 gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.GDAreaPlaceholderObjects1= [];
 
 
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.userFunc0x1fa2260 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.userFunc0x185d040 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
 "use strict";
 /** @type {gdjs.CustomRuntimeObject3D} */
 const object = objects[0];
@@ -711,7 +711,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.eventsList0 = f
 gdjs.copyArray(eventsFunctionContext.getObjects("Object"), gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.GDObjectObjects1);
 
 const objects = gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.GDObjectObjects1;
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.userFunc0x1fa2260(runtimeScene, objects, eventsFunctionContext);
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.SurfaceZContext.userFunc0x185d040(runtimeScene, objects, eventsFunctionContext);
 
 }
 
@@ -805,7 +805,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.GDObjectsOb
 gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.GDAreaPlaceholderObjects1= [];
 
 
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.userFunc0x1fa2260 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.userFunc0x185d040 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
 "use strict";
 /** @type {gdjs.CustomRuntimeObject3D} */
 const object = objects[0];
@@ -824,7 +824,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.eventsList0
 gdjs.copyArray(eventsFunctionContext.getObjects("Object"), gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.GDObjectObjects1);
 
 const objects = gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.GDObjectObjects1;
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.userFunc0x1fa2260(runtimeScene, objects, eventsFunctionContext);
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.IsUnderwaterContext.userFunc0x185d040(runtimeScene, objects, eventsFunctionContext);
 
 }
 
@@ -920,7 +920,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.GDObjectsO
 gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.GDAreaPlaceholderObjects1= [];
 
 
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.userFunc0x1fa2260 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.userFunc0x185d040 = function GDJSInlineCode(runtimeScene, objects, eventsFunctionContext) {
 "use strict";
 /** @type {gdjs.CustomRuntimeObject3D} */
 const object = objects[0];
@@ -936,7 +936,7 @@ gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.eventsList
 gdjs.copyArray(eventsFunctionContext.getObjects("Object"), gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.GDObjectObjects1);
 
 const objects = gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.GDObjectObjects1;
-gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.userFunc0x1fa2260(runtimeScene, objects, eventsFunctionContext);
+gdjs.evtsExt__Water3D__Water3D.Water3D.prototype.ApplyBuoyancyContext.userFunc0x185d040(runtimeScene, objects, eventsFunctionContext);
 
 }
 

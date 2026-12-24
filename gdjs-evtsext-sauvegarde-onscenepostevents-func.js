@@ -9,7 +9,7 @@ gdjs.evtsExt__Sauvegarde__onScenePostEvents = {};
 gdjs.evtsExt__Sauvegarde__onScenePostEvents.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__Sauvegarde__onScenePostEvents.userFunc0x174aca8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Sauvegarde__onScenePostEvents.userFunc0x1bf29c0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
   if (gdjs.sauvegarde) gdjs.sauvegarde.apres(runtimeScene);
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__Sauvegarde__onScenePostEvents.eventsList0 = function(runtimeScene,
 {
 
 
-gdjs.evtsExt__Sauvegarde__onScenePostEvents.userFunc0x174aca8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Sauvegarde__onScenePostEvents.userFunc0x1bf29c0(runtimeScene, eventsFunctionContext);
 
 }
 

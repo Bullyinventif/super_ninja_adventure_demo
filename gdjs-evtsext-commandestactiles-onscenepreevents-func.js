@@ -9,7 +9,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents = {};
 gdjs.evtsExt__CommandesTactiles__onScenePreEvents.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1af0e30 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x17e1358 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 // Langues du jeu : français, anglais, espagnol. Fabriqué par « outils demo/langues/ajouter.js » : modifier les fichiers dico*.txt, pas ce code.
 // Le jeu continue de penser en français (états, sauvegarde, essais) ; seul l'affichage est traduit, dans tous les objets texte.
@@ -215,6 +215,8 @@ if (!gdjs.langue) gdjs.langue = (() => {
  "Jouer": ["Play", "Jugar"],
  "Recommencer": ["Restart", "Reiniciar"],
  "Rejouer": ["Play again", "Jugar otra vez"],
+ "Musique": ["Music", "Música"],
+ "Sons": ["Sounds", "Sonidos"],
  "Activée": ["On", "Activado"],
  "Désactivée": ["Off", "Desactivado"],
  "Active, coupe ou règle chaque capacité, choisis le nombre d'ennemis, puis joue !": ["Turn each ability on or off, set its level, choose how many enemies, then play!", "Activa, desactiva o ajusta cada habilidad, elige cuántos enemigos quieres ¡y a jugar!"],
@@ -575,7 +577,93 @@ if (!gdjs.langue) gdjs.langue = (() => {
   return L;
 })();
 };
-gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1948d50 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1b486a0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+"use strict";
+// Musiques et volumes. Fabriqué par « outils demo/sons/ajouter.js » : modifier moteur.js, pas ce code.
+// Musiques : FreePD.com (CC0, domaine public), par la boutique GDevelop.
+if (!gdjs.musique) gdjs.musique = (() => {
+  const CLE = "super_ninja_son", V = { musique: 1, sons: 1 }, NORMALE = "Adventure.aac";
+  // Lieu : [musique, volume, seul]. « seul » : aucun événement de la scène ne la lance, c'est fait ici à l'arrivée.
+  // Ailleurs, un événement qui demande la musique normale reçoit celle du lieu.
+  const LIEUX = {
+    "W-0_L-0 Île du début": ["Infinite Peace.aac", 100],
+    "W-1_L-1 Plaine": ["Champ de tournesol.aac", 27, true],
+    "W-1_L-1 Moulin": ["Barnville.aac", 24, true],
+    "W-1_L-2 Forêt": ["Forest Night.aac", 32, true],
+    "W-1_L-3 Montagne": ["Nordic Wist.aac", 19, true],
+    "W-0_L-1 Entraînement": ["Action Strike.aac", 22, true],
+  };
+  try { const r = JSON.parse(localStorage.getItem(CLE) || "{}"); for (const k in V) if (r[k] >= 0 && r[k] <= 1) V[k] = r[k]; } catch (e) {}
+  const borne = (v) => Math.max(0, Math.min(1, v));
+  const H = gdjs.HowlerSound.prototype, M = gdjs.HowlerSoundManager.prototype;
+  const facteur = (s) => V[s.__genre || "sons"];
+  let ici = "", derniere = null, gestion = null;
+  const musiques = () => (gestion ? [...Object.values(gestion._musics), ...gestion._freeMusics].filter(Boolean) : []);
+
+  // ----- Volumes -----
+  const creer = M.createHowlerSound, jouer = H.play, arreter = H.stop, fondu = H.fade, toutArreter = M.clearAll;
+  M.createHowlerSound = function (nom, musique, ...r) { const s = creer.call(this, nom, musique, ...r); s.__genre = musique ? "musique" : "sons"; return s; };
+  H.setVolume = function (v) { this._initialVolume = borne(v); if (this._id !== null && this.isActualId()) this._howl.volume(borne(this._initialVolume * facteur(this)), this._id); return this; };
+  H.getVolume = function () { const f = facteur(this); return this._id === null || !this.isActualId() || !f ? this._initialVolume : borne(this._howl.volume(this._id) / f); };
+  H.fade = function (a, b, t) { const f = facteur(this); return fondu.call(this, a * f, b * f, t); };
+
+  // ----- Lecture -----
+  // Le navigateur refuse la musique tant que le joueur n'a rien touché. Ce refus laisse dans le fichier des ordres en attente
+  // qui bloquaient le volume à 0 pour toute la partie : on les efface, et on relance au premier geste.
+  H.play = function () {
+    this.__arret = false;
+    if (!this.isLoaded()) {
+      if (!this.__charge) { this.__charge = true; this._howl.once("load", () => { this.__charge = false; if (!this.__arret) this.play(); }); }
+      return this;
+    }
+    const v = this._initialVolume;
+    this._initialVolume = borne(v * facteur(this));
+    try { jouer.call(this); } finally { this._initialVolume = v; }
+    if (this.__genre === "musique" && this._id !== null) {
+      const id = this._id;
+      this._howl.once("playerror", () => { this._howl._queue.length = 0; if (this._id === id) { this._id = null; this.__bloque = performance.now(); } }, id);
+    }
+    return this;
+  };
+  H.stop = function () { this.__arret = true; this.__bloque = 0; return arreter.call(this); };
+  M.clearAll = function () { for (const s of [...Object.values(this._musics), ...this._freeMusics, ...Object.values(this._sounds), ...this._freeSounds]) if (s) { s.__arret = true; s.__bloque = 0; } return toutArreter.call(this); };
+  const relancer = (geste) => {
+    const permis = geste === true || (navigator.userActivation ? navigator.userActivation.hasBeenActive : false);
+    if (permis && gestion && !gestion._paused) for (const s of musiques()) if (s.__bloque && !s.__arret && (geste === true || performance.now() - s.__bloque > 400)) { s.__bloque = 0; s.play(); }
+  };
+  for (const n of ["touchend", "pointerup", "click", "keydown"]) document.addEventListener(n, () => relancer(true), true);
+  // Écran éteint ou autre appli : la musique se tait, puis reprend au retour.
+  document.addEventListener("visibilitychange", () => { if (gestion) { if (document.hidden) gestion.pauseAllActiveSounds(); else gestion.resumeAllActiveSounds(); } });
+
+  // ----- La bonne musique au bon endroit -----
+  const surCanal = M.playMusicOnChannel;
+  M.playMusicOnChannel = function (nom, canal, boucle, volume, ...r) {
+    const l = LIEUX[ici]; if (l && nom === NORMALE) { nom = l[0]; volume = l[1]; }
+    return surCanal.call(this, nom, canal, boucle, volume, ...r);
+  };
+  const avant = (scene) => {
+    gestion = scene.getGame().getSoundManager(); ici = scene.getName();
+    if (scene !== derniere) { derniere = scene; const l = LIEUX[ici]; if (l && l[2]) gestion.playMusicOnChannel(l[0], 1, true, l[1], 1); }
+    relancer();
+    // Filet de sécurité : une musique qui joue a toujours le volume et la boucle demandés.
+    for (const s of musiques()) {
+      if (s._id === null || !s.isLoaded() || s._howl._playLock || !s.isActualId() || !s._howl.playing(s._id)) continue;
+      const v = borne(s._initialVolume * facteur(s)), o = s._howl._soundById(s._id);
+      if (Math.abs(o._volume - v) > 0.004 && !o._interval) { s._howl._queue.length = 0; s._howl.volume(v, s._id); }
+      if (o._loop !== s._loop) s._howl.loop(s._loop, s._id);
+    }
+  };
+  const regler = (genre, sens) => {
+    const n = borne(Math.round((V[genre] + sens * 0.1) * 10) / 10); if (n === V[genre]) return false;
+    V[genre] = n; try { localStorage.setItem(CLE, JSON.stringify(V)); } catch (e) {}
+    if (gestion) for (const s of [...musiques(), ...Object.values(gestion._sounds), ...gestion._freeSounds]) if (s && s.__genre === genre) s.setVolume(s._initialVolume);
+    return true;
+  };
+  return { V, LIEUX, avant, regler };
+})();
+gdjs.musique.avant(runtimeScene);
+};
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x192e2d0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
   if (!gdjs.tactile) gdjs.tactile = (() => {
     const CLE = "super_ninja_reglages";
@@ -816,7 +904,9 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1948d50 = function G
 
     // ----- Panneau de pause : doigt, souris, flèches ou manette -----
     const parlerEn = (code) => { if (gdjs.langue.choisir(code, scene)) son("Son objet pris.wav", 50, 1.3); };
+    const reglerSon = (genre, sens) => { if (gdjs.musique.regler(genre, sens)) son("Son choix.wav", 60, 1 + sens * 0.15); else son("Son erreur.wav", 40); };
     const agir = (k, aLaSouris) => {
+      const vol = /^(musique|sons)([-+])$/.exec(k); if (vol) { reglerSon(vol[1], vol[2] === "+" ? 1 : -1); return; }
       if (k.startsWith("langue_")) { parlerEn(k.slice(7)); return; }
       if (k === "reprendre") reprendre(aLaSouris);
       else if (k === "moins") changerTaille(-1);
@@ -832,11 +922,11 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1948d50 = function G
       return l;
     };
     const menu = (points, E, cran) => {
-      const LIGNES = [...lignes(), "langue"], nb = LIGNES.length, zm = zoomMenu(), zone = (d) => panneau.zones.find((b) => Math.abs(d.x / zm - b.x) < b.w / 2 && Math.abs(d.y / zm - b.y) < b.h / 2);
+      const LIGNES = [...lignes(), "musique", "sons", "langue"], nb = LIGNES.length, zm = zoomMenu(), zone = (d) => panneau.zones.find((b) => Math.abs(d.x / zm - b.x) < b.w / 2 && Math.abs(d.y / zm - b.y) < b.h / 2);
       for (const d of points) {
         const b = zone(d);
         if (d.neuf) d.zone = b ? b.k : null;
-        if (b) panneau.sel = Math.max(0, LIGNES.indexOf(b.k === "moins" || b.k === "plus" ? "taille" : b.k.startsWith("langue_") ? "langue" : b.k));
+        if (b) panneau.sel = Math.max(0, LIGNES.indexOf(b.k === "moins" || b.k === "plus" ? "taille" : b.k.startsWith("langue_") ? "langue" : b.k.replace(/[-+]$/, "")));
         if (d.fini && b && d.zone === b.k) agir(b.k, d.r === "souris");
       }
       const t = (...codes) => codes.some((c) => E.wasKeyJustPressed(c)), av = panneau.sel;
@@ -846,6 +936,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1948d50 = function G
       if (panneau.sel >= nb) panneau.sel = 0;
       const k = LIGNES[panneau.sel], sens = cran.gauche || t(37, 81) ? -1 : cran.droite || t(39, 68) ? 1 : 0;
       if (k === "taille" && (sens || cran.ok || t(ESPACE, ENTREE))) changerTaille(sens || 1);
+      else if ((k === "musique" || k === "sons") && (sens || cran.ok || t(ESPACE, ENTREE))) reglerSon(k, sens || 1);
       else if (k === "langue" && (sens || cran.ok || t(ESPACE, ENTREE))) { const o = gdjs.langue.ORDRE; parlerEn(o[(o.indexOf(gdjs.langue.code) + (sens || 1) + o.length) % o.length]); }
       else if (k === "plein" && (sens || cran.ok || t(ESPACE, ENTREE))) T.basculerPlein();
       else if ((k === "accueil" || k === "appli") && (cran.ok || t(ESPACE, ENTREE))) agir(k);
@@ -1009,7 +1100,17 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1948d50 = function G
           boite(M("tete", "UiOcto", 102), cx, cy - 184, 380, 96, "234;245;243");
           ecrit(M("titre", "UiTexte", 103), panneau.titre ? "Réglages" : "Pause", cx, cy - 184, 380, 38, "29;74;84");
           if (sel !== undefined && panneau.sel < lignes().length) boite(M("sel", "UiPanneau", 103), cx, sel, 596 * g, 96, "255;240;74");
+          else if (panneau.sel < lignes().length + 2) boite(M("sel", "UiPanneau", 102), cx - 425, y2 + (panneau.sel === lignes().length ? -77 : 77), 176 * g, 162 * g, "255;240;74");
           else boite(M("sel", "UiPanneau", 102), cx + 425, y2, 176 * g, 312 * g, "255;240;74");
+          [["musique", "Musique"], ["sons", "Sons"]].forEach(([genre, mot], i) => {
+            const x = cx - 425, y = y2 + (i ? 77 : -77), v = gdjs.musique.V[genre];
+            boite(M("v_" + genre, "UiPanneau", 103), x, y, 164, 148, "42;138;146");
+            ecrit(M("vT_" + genre, "UiTexte", 105), mot, x, y - 49, 156, 23, "255;255;255"); ecrit(M("vV_" + genre, "UiTexte", 105), Math.round(v * 100) + " %", x, y - 22, 156, 22, "255;228;92");
+            for (const [d, signe] of [[-35, "-"], [35, "+"]]) {
+              boite(M("vB_" + genre + signe, "UiOcto", 105), x + d, y + 29, 64, 64, (d < 0 ? v > 0 : v < 1) ? "59;127;214" : "139;143;156"); ecrit(M("vS_" + genre + signe, "UiTexte", 106), signe, x + d, y + 29, 64, 38, "255;255;255");
+              Z.push({ k: genre + signe, x: x + d, y: y + 26, w: 70, h: 84 });
+            }
+          });
           boite(M("lFond", "UiPanneau", 103), cx + 425, y2, 164, 300, "42;138;146");
           gdjs.langue.ORDRE.forEach((code, i) => {
             const y = y2 + (i - 1) * 92, ici = gdjs.langue.code === code;
@@ -1048,7 +1149,7 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.eventsList0 = function(runtime
 {
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1af0e30(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x17e1358(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -1056,7 +1157,15 @@ gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1af0e30(runtimeScene
 {
 
 
-gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1948d50(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x1b486a0(runtimeScene, eventsFunctionContext);
+
+}
+
+
+{
+
+
+gdjs.evtsExt__CommandesTactiles__onScenePreEvents.userFunc0x192e2d0(runtimeScene, eventsFunctionContext);
 
 }
 

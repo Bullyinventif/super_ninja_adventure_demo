@@ -9,7 +9,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses = {};
 gdjs.evtsExt__Water3D__DefineHelperClasses.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x15c60a0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1798958 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 // Kept unless it comes from a version before the styles (still loaded after an update in the editor).
 if (gdjs.__water3DExtension && gdjs.__water3DExtension.stylePresets) {
@@ -536,7 +536,7 @@ gdjs.__water3DExtension = {
     stylePresets: {},
 };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x15fb580 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1607a88 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.styleEngine) {
@@ -1323,7 +1323,7 @@ diffuseColor.a = max(diffuseColor.a, waterEdgeFoam);
     },
 };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1854b68 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x16b0eb0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.RealisticWater) {
@@ -1506,7 +1506,7 @@ water3D.stylePresets.RealisticWater = {
     create: createRealisticMaterial
 };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x15e4640 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1853ce0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.OceanWater) {
@@ -1719,7 +1719,7 @@ function createOceanMaterial(settings, edgeUniforms) {
 
 water3D.stylePresets.OceanWater = { name: "Ocean", getBodyColor: getOceanBodyColor, create: createOceanMaterial };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x948650 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1752720 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.FastOceanWater) {
@@ -1892,7 +1892,7 @@ function createFastOceanMaterial(settings, edgeUniforms) {
 
 water3D.stylePresets.FastOceanWater = { name: "FastOcean", getBodyColor: getFastOceanBodyColor, create: createFastOceanMaterial };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x16757d8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x16be5d0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.CartoonWater) {
@@ -2105,7 +2105,7 @@ function createCartoonMaterial(settings, edgeUniforms) {
 
 water3D.stylePresets.CartoonWater = { name: "Cartoon", getBodyColor: getCartoonBodyColor, create: createCartoonMaterial };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864720 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1780308 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.PixelWater) {
@@ -2252,7 +2252,7 @@ function createPixelMaterial(settings, edgeUniforms) {
 
 water3D.stylePresets.PixelWater = { name: "Pixel", readSettings: readPixelSettings, getBodyColor: getPixelBodyColor, create: createPixelMaterial, hasOwnPixelArt: true };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18647f8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x169e620 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.CelShadedWater) {
@@ -2374,7 +2374,7 @@ function createCelMaterial(settings, edgeUniforms) {
 
 water3D.stylePresets.CelShadedWater = { name: "CelShaded", getBodyColor: getCelBodyColor, create: createCelMaterial };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18648d0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x160e678 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.LavaFlow) {
@@ -2634,7 +2634,7 @@ water3D.stylePresets.LavaFlow = {
     hasOwnBubbles: true
 };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18649a8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864028 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.PixelMagma) {
@@ -2774,7 +2774,7 @@ function createMagmaMaterial(settings, edgeUniforms) {
 
 water3D.stylePresets.PixelMagma = { name: "PixelMagma", readSettings: readMagmaSettings, getBodyColor: getMagmaBodyColor, create: createMagmaMaterial, hasOwnPixelArt: true };
 };
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864a80 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864100 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const water3D = gdjs.__water3DExtension;
 if (water3D.stylePresets.ToxicSlime) {
@@ -2932,7 +2932,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.eventsList0 = function(runtimeScene, 
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x15fb580(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1607a88(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -2940,7 +2940,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x15fb580(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1854b68(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x16b0eb0(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -2948,7 +2948,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1854b68(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x15e4640(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1853ce0(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -2956,7 +2956,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x15e4640(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x948650(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1752720(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -2964,7 +2964,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x948650(runtimeScene, events
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x16757d8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x16be5d0(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -2972,7 +2972,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x16757d8(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864720(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1780308(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -2980,7 +2980,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864720(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18647f8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x169e620(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -2988,7 +2988,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18647f8(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18648d0(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x160e678(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -2996,7 +2996,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18648d0(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18649a8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864028(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -3004,7 +3004,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x18649a8(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864a80(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864100(runtimeScene, eventsFunctionContext);
 
 }
 
@@ -3014,7 +3014,7 @@ gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1864a80(runtimeScene, event
 {
 
 
-gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x15c60a0(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__Water3D__DefineHelperClasses.userFunc0x1798958(runtimeScene, eventsFunctionContext);
 
 }
 
